@@ -16,26 +16,28 @@
       --shadow: 0 6px 18px rgba(12,13,14,0.06);
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     }
-    html,body{height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    html,body{height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-x:none}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:#111;-webkit-tap-highlight-color:transparent}
 
-    /* Topbar */
+    /* Topbar (fixed) */
     header{
       background:linear-gradient(90deg, rgba(191,30,46,0.98), rgba(177,30,40,0.95));
-      color:white;padding:14px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;box-shadow:0 6px 14px rgba(0,0,0,0.08);
+      color:white;padding:12px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 6px 14px rgba(0,0,0,0.08);
+      position:fixed;left:0;right:0;top:0;z-index:1200;height:64px;
     }
-    .brand{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
     .logo{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:700}
     .brand h1{margin:0;font-size:16px}
     .brand p{margin:0;font-size:12px;opacity:0.92}
 
     .controls{display:flex;align-items:center;gap:10px}
     .search{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.08);padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:8px}
-    .search input{border:0;background:transparent;color:white;outline:none;width:180px;font-size:14px}
+    .search input{border:0;background:transparent;color:white;outline:none;width:140px;font-size:14px}
     .cart-btn{background:transparent;border:1px solid rgba(255,255,255,0.15);padding:8px 10px;border-radius:10px;color:white;cursor:pointer;display:flex;gap:8px;align-items:center;min-width:44px}
 
-    /* Layout */
+    /* Layout - add top padding so content not under fixed header */
+    main{padding-top:78px}
     .container{max-width:1180px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
 
     /* Sidebar / Filters */
@@ -48,7 +50,7 @@
     .products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     @media(min-width:980px){.products{grid-template-columns:repeat(3,1fr)}}
 
-    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+    .card{background:var(--card);border-radius:12px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
     .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
     .card .meta{display:flex;justify-content:space-between;align-items:center}
     .name{font-weight:600}
@@ -66,9 +68,9 @@
     .cart-summary{margin-top:12px}
     .total{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
 
-    /* Modal */
+    /* Modal (desktop & confirm) */
     .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:1200}
-    .modal{background:white;padding:20px;border-radius:12px;max-width:640px;width:96%;box-shadow:0 18px 36px rgba(0,0,0,0.22)}
+    .modal{background:white;padding:20px;border-radius:12px;max-width:640px;width:92%;box-shadow:0 18px 36px rgba(0,0,0,0.22)}
 
     footer{max-width:1180px;margin:18px auto;padding:12px 14px;color:var(--muted);font-size:13px}
 
@@ -76,32 +78,67 @@
     .muted{color:var(--muted);font-size:13px}
     .small{font-size:13px}
 
-    /* Mobile adjustments */
+    /* Mobile adjustments: reduce card sizes and tighten spacing */
     @media(max-width:900px){
-      header{padding:12px 12px}
+      header{padding:10px 12px;height:60px}
       .search input{width:110px}
       .container{grid-template-columns:1fr;gap:12px;margin:12px auto;padding:0 12px}
-      .sidebar{display:none} /* hide desktop sidebar on mobile (use mobile drawer) */
-      .products{grid-template-columns:1fr;gap:12px}
-      .card img{height:200px}
-      .qty{width:92px}
-      .btn{padding:12px 14px;font-size:16px;border-radius:12px}
+      .sidebar{display:none}
+      .products{grid-template-columns:1fr;gap:10px}
+      .card{padding:8px}
+      .card img{height:140px}
+      .qty{width:78px;padding:8px}
+      .btn{padding:10px 12px;font-size:15px;border-radius:10px}
       .cart-drawer{height:auto;position:static;top:auto}
     }
 
-    /* Mobile cart bottom sheet */
+    /* Mobile cart modal (centered) */
     .mobile-cart{display:none}
     @media(max-width:900px){
       .mobile-cart{display:block;position:fixed;inset:0;z-index:1300;pointer-events:none}
-      .mobile-cart-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.4);opacity:0;transition:opacity .2s;pointer-events:none}
-      .mobile-cart-panel{position:absolute;left:0;right:0;bottom:0;height:68vh;max-height:720px;background:var(--card);border-top-left-radius:16px;border-top-right-radius:16px;transform:translateY(110%);transition:transform .28s;box-shadow:0 -12px 28px rgba(0,0,0,0.18);overflow:auto;padding:12px}
+      .mobile-cart-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.45);opacity:0;transition:opacity .18s;pointer-events:none}
+      .mobile-cart-panel{
+        position:absolute;
+        left:50%;
+        top:50%;
+        transform:translate(-50%,-50%) scale(.96);
+        transition:transform .18s, opacity .18s;
+        opacity:0;
+        width:92%;
+        max-height:84vh;
+        overflow:auto;
+        background:var(--card);
+        border-radius:12px;
+        box-shadow:0 18px 36px rgba(0,0,0,0.22);
+        padding:12px;
+      }
       .mobile-cart.open{pointer-events:auto}
       .mobile-cart.open .mobile-cart-backdrop{opacity:1;pointer-events:auto}
-      .mobile-cart.open .mobile-cart-panel{transform:translateY(0)}
+      .mobile-cart.open .mobile-cart-panel{transform:translate(-50%,-50%) scale(1); opacity:1}
       .mobile-cart .panel-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
       .mobile-cart .panel-header h3{margin:0}
       .mobile-cart .close-btn{margin-left:auto}
     }
+
+    /* Toast (centered) */
+    .toast {
+      position:fixed;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%) scale(1);
+      background:rgba(0,0,0,0.88);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      z-index:2000;
+      opacity:1;
+      transition:opacity .22s, transform .22s;
+      max-width:92%;
+      text-align:center;
+      box-shadow:0 8px 18px rgba(0,0,0,0.25);
+      font-size:15px;
+    }
+    .toast.hide { opacity:0; transform:translate(-50%,-50%) scale(.96); }
 
     /* Accessibility / focus */
     .btn:focus{outline:3px solid rgba(191,30,46,0.18);outline-offset:2px}
@@ -132,42 +169,44 @@
     </div>
   </header>
 
-  <main class="container">
-    <section>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h2 style="margin:0">Productos</h2>
-        <div class="muted">Seleccione cantidad y agregue al carrito</div>
-      </div>
-
-      <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-        <button class="cat-btn" data-cat="all">Todos</button>
-        <button class="cat-btn" data-cat="comestibles">Comestibles</button>
-        <button class="cat-btn" data-cat="limpieza">Limpieza</button>
-        <button class="cat-btn" data-cat="insumos">Insumos</button>
-      </div>
-
-      <div class="products" id="productsGrid">
-        <!-- Cards rendered by JS -->
-      </div>
-    </section>
-
-    <aside class="sidebar" aria-hidden="true">
-      <div class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
-        <h3>Carrito</h3>
-        <div id="cartList" style="margin-top:8px">
-          <p class="muted">No hay productos en el carrito</p>
+  <main>
+    <div class="container">
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 style="margin:0">Productos</h2>
+          <div class="muted">Seleccione cantidad y agregue al carrito</div>
         </div>
 
-        <div class="cart-summary" id="cartSummary" style="display:none">
-          <div style="margin-top:8px" class="small muted">Resumen</div>
-          <div class="total" style="margin-top:8px"><span>Total</span><span id="totalAmount">$0</span></div>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn" id="checkoutBtn">Confirmar compra</button>
-            <button class="btn ghost" id="clearBtn">Vaciar</button>
+        <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+          <button class="cat-btn" data-cat="all">Todos</button>
+          <button class="cat-btn" data-cat="comestibles">Comestibles</button>
+          <button class="cat-btn" data-cat="limpieza">Limpieza</button>
+          <button class="cat-btn" data-cat="insumos">Insumos</button>
+        </div>
+
+        <div class="products" id="productsGrid">
+          <!-- Cards rendered by JS -->
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-hidden="true">
+        <div class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+          <h3>Carrito</h3>
+          <div id="cartList" style="margin-top:8px">
+            <p class="muted">No hay productos en el carrito</p>
+          </div>
+
+          <div class="cart-summary" id="cartSummary" style="display:none">
+            <div style="margin-top:8px" class="small muted">Resumen</div>
+            <div class="total" style="margin-top:8px"><span>Total</span><span id="totalAmount">$0</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="checkoutBtn">Confirmar compra</button>
+              <button class="btn ghost" id="clearBtn">Vaciar</button>
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
   </main>
 
   <footer>
@@ -177,7 +216,7 @@
     </div>
   </footer>
 
-  <!-- Modal template -->
+  <!-- Confirm modal template -->
   <template id="confirmModalTpl">
     <div class="modal-backdrop">
       <div class="modal">
@@ -191,7 +230,7 @@
     </div>
   </template>
 
-  <!-- Mobile cart bottom sheet (hidden on desktop) -->
+  <!-- Mobile cart modal (centered) -->
   <div id="mobileCart" class="mobile-cart" aria-hidden="true">
     <div class="mobile-cart-backdrop" id="mobileCartBackdrop"></div>
     <div class="mobile-cart-panel" role="dialog" aria-modal="true">
@@ -204,7 +243,7 @@
   </div>
 
   <script>
-    // --- Datos de ejemplo (puedes cambiar nombre, precio y enlaces a imágenes) ---
+    // --- Datos de ejemplo ---
     const PRODUCTS = [
       {id:1,name:'Detergente líquido 1L',category:'limpieza',price:650,image:'https://www.ala.com.ar/images/h0nadbhvm6m4/7vHLjm7MOR2hm9bjQKdCi6/cbff7b43cb4adad9aecf4cb780f466b7/RGV0ZXJnZW50ZV9BbGFfVWx0cmFfTGltb19uX3lfRXVjYWxpcHRvX0JvdHRsZS5wbmc/1080w-1080h/detergente-ala-ultra-desengrase-lim%C3%B3n-paquete.jpg'},
       {id:2,name:'Arroz 1kg',category:'comestibles',price:420,image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe7Fzm_TeKUxSMp0avdpMxHwYJkLPHQpaYtw&s'},
@@ -318,11 +357,18 @@
       })
     }
 
-    // --- Simple toast ---
+    // --- Toast centered (creates single toast element) ---
+    let toastTimeout = null;
     function toast(txt){
+      // remove existing toast quickly
+      const existing = document.querySelector('.toast');
+      if(existing){ existing.classList.add('hide'); setTimeout(()=>existing.remove(),220); if(toastTimeout) clearTimeout(toastTimeout); }
       const t = document.createElement('div');
-      t.textContent = txt; t.style.position='fixed'; t.style.right='16px'; t.style.bottom='20px'; t.style.background='rgba(0,0,0,0.85)'; t.style.color='white'; t.style.padding='10px 14px'; t.style.borderRadius='10px'; t.style.zIndex=9999; document.body.appendChild(t);
-      setTimeout(()=>{ t.style.transition='all 240ms ease'; t.style.opacity='0'; t.style.transform='translateY(8px)'; setTimeout(()=>t.remove(),300); },1400);
+      t.className = 'toast';
+      t.textContent = txt;
+      document.body.appendChild(t);
+      // auto hide
+      toastTimeout = setTimeout(()=>{ t.classList.add('hide'); setTimeout(()=>t.remove(),220); },1400);
     }
 
     // --- Quick info ---
@@ -346,11 +392,11 @@
     // --- Checkout flow (modal) ---
     const checkoutBtn = document.getElementById('checkoutBtn');
     const clearBtn = document.getElementById('clearBtn');
-    checkoutBtn.addEventListener('click', ()=>{
+    if(checkoutBtn) checkoutBtn.addEventListener('click', ()=>{
       if(cart.length===0){ toast('El carrito está vacío'); return; }
       openConfirmModal();
     });
-    clearBtn.addEventListener('click', ()=>{ if(confirm('Vaciar carrito?')) clearCart(); });
+    if(clearBtn) clearBtn.addEventListener('click', ()=>{ if(confirm('Vaciar carrito?')) clearCart(); });
 
     function openConfirmModal(){
       const tpl = document.getElementById('confirmModalTpl');
@@ -367,7 +413,6 @@
       // handlers
       document.getElementById('modalCancel').addEventListener('click', ()=>{ backdrop.remove(); });
       document.getElementById('modalConfirm').addEventListener('click', ()=>{
-        // Simulate purchase
         backdrop.remove();
         const invoice = {
           id: 'INV-' + Date.now(),
@@ -375,7 +420,6 @@
           items: cart.map(i=>({...i})),
           total
         };
-        // In real app send invoice to server — now we show success and clear cart
         setTimeout(()=>{
           alert('Compra realizada!\nNro: ' + invoice.id + '\nTotal: ' + money(invoice.total));
           clearCart();
@@ -383,7 +427,7 @@
       });
     }
 
-    // --- Mobile cart handling ---
+    // --- Mobile cart modal handling (centered) ---
     const openCartBtn = document.getElementById('openCartBtn');
     const mobileCart = document.getElementById('mobileCart');
     const mobileCartBackdrop = document.getElementById('mobileCartBackdrop');
@@ -417,7 +461,7 @@
       else document.querySelector('.cart-drawer').scrollIntoView({behavior:'smooth'});
     });
 
-    // Close mobile cart when resizing to desktop (keep DOM sane)
+    // Close mobile cart when resizing to desktop
     window.addEventListener('resize', ()=>{
       if(window.innerWidth >= 900 && mobileCart.classList.contains('open')) closeMobileCart();
     });
