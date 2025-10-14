@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kiosco — Kiosquero</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="brand"><div class="logo-sm">HM</div><div>
+      <div class="h1">Kiosco EEST N°2</div>
+      <div class="muted">Modo Kiosquero</div>
+    </div></div>
+    <a class="back" href="index.html">⬅ Volver</a>
+  </header>
+
+  <nav class="tabs">
+    <a href="seller.html#orders" class="tab">🧾 Pedidos</a>
+    <a href="seller.html#products" class="tab">🍱 Productos</a>
+    <a href="seller.html#config" class="tab">⚙️ Config</a>
+  </nav>
+
+  <main class="container">
+    <section id="seller-orders" class="panel">
+      <div class="card">
+        <div class="flex-between">
+          <h2>Pedidos (cola)</h2>
+          <div style="display:flex;gap:8px">
+            <button id="callNext" class="btn">Llamar siguiente</button>
+            <button id="clearServed" class="btn ghost">Limpiar entregados</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Filtrar por curso</label>
+          <select id="filterCourse" class="input-sm" style="margin-top:8px">
+            <option value="all">Todos</option>
+          </select>
+        </div>
+
+        <div id="ordersList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="seller-products" class="panel" style="display:none">
+      <div class="card">
+        <h2>Gestionar Productos</h2>
+        <form id="prodForm" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+          <input id="pName" placeholder="Nombre" class="input-sm" required />
+          <input id="pPrice" type="number" placeholder="Precio" class="input-sm" required />
+          <select id="pCat" class="input-sm"><option value="comida">Comida rápida</option><option value="golosinas">Golosinas</option><option value="bebidas">Bebidas</option><option value="insumos">Insumos</option></select>
+          <input id="pImg" type="file" accept="image/*" />
+          <input type="hidden" id="pId" />
+          <div style="display:flex;gap:8px"><button class="btn">Guardar</button><button id="resetProd" type="button" class="btn ghost">Limpiar</button></div>
+        </form>
+
+        <div style="margin-top:12px">
+          <h4>Productos actuales</h4>
+          <div id="adminProducts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seller-config" class="panel" style="display:none">
+      <div class="card">
+        <h2>Configuración (Kiosquero)</h2>
+        <label>Tiempo promedio servicio (segundos)</label>
+        <input id="cfgAvg" type="number" value="45" class="input-sm" />
+        <div class="small-muted" style="margin-top:8px">Usado para estimar tiempos en la cola.</div>
+        <div style="margin-top:10px">
+          <button id="enableNotifsSeller" class="btn ghost">Activar notificaciones (sistema)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
