@@ -149,8 +149,8 @@
           <div style="padding:8px">
             <div class="product-title">${p.name}</div>
             <div class="product-meta"><div class="small-muted">${p.cat}</div><div class="price">${money(p.price)}</div></div>
-            <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
-              <input class="qty" type="number" min="1" value="1" style="width:72px;padding:8px;border-radius:10px;border:1px solid #eef3f6" />
+            <div class="product-controls">
+              <input class="qty" type="number" min="1" value="1" />
               <button class="btn addBtn" data-id="${p.id}">Agregar</button>
               <button class="btn ghost infoBtn" data-id="${p.id}">Detalles</button>
             </div>
@@ -158,11 +158,16 @@
         prodGrid.appendChild(div);
       });
       $$('.addBtn').forEach(b=> b.addEventListener('click', ()=>{
-        const id = Number(b.dataset.id); const qty = Number(b.parentNode.querySelector('.qty').value) || 1; addToCart(id, qty);
+        const id = Number(b.dataset.id); 
+        // the qty input is sibling of the button inside product-controls
+        const parent = b.closest('.product-controls');
+        const qtyInput = parent ? parent.querySelector('.qty') : null;
+        const qty = Number(qtyInput ? qtyInput.value : 1) || 1;
+        addToCart(id, qty);
       }));
       $$('.infoBtn').forEach(b=> b.addEventListener('click', ()=> {
         const p = load(K_PRODUCTS, []).find(x => x.id == b.dataset.id);
-        alert(p.name + '\n' + money(p.price) + '\nCategoria: ' + p.cat);
+        alert(p.name + '\n' + money(p.price) + '\nCategoría: ' + p.cat);
       }));
     }
 
@@ -396,7 +401,7 @@
       toast('Llamado enviado a ' + o.studentName);
     }
     function cancelOrder(id){
-      let orders = load(K_ORDERS, []); orders = orders.filter(x => x.id !== id); save(K_ORDERS, orders); renderOrders();
+      let orders = load(K_ORDERS, []); orders = orders.filter(x => x.id !== id); save(K_PRODUCTS, load(K_PRODUCTS, [])); save(K_ORDERS, orders); renderOrders();
       sendMessage({type:'order_update', payload:{id, status:'cancelled'}});
     }
 
