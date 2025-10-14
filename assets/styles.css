@@ -1,0 +1,114 @@
+/* Estilos completos, modernos, más animaciones y mobile-first tweaks */
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#bf1e2e;
+  --accent-2:#ff6b6b;
+  --radius:14px;
+  --shadow-lg:0 30px 60px rgba(12,13,14,0.08);
+  --shadow-md:0 12px 28px rgba(12,13,14,0.06);
+  --shadow-sm:0 6px 12px rgba(12,13,14,0.04);
+  --max:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0;background:var(--bg);color:#0f1724;-webkit-font-smoothing:antialiased}
+
+.bg{min-height:100vh}
+.centered{max-width:900px;margin:60px auto;padding:20px}
+.card-lg{background:var(--card);border-radius:18px;box-shadow:var(--shadow-lg);padding:28px;text-align:center;border:1px solid rgba(15,20,36,0.03)}
+.logo-lg{width:86px;height:86px;margin:0 auto;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
+.muted{color:var(--muted)}
+.small-muted{color:var(--muted);font-size:13px}
+.choices{display:flex;gap:18px;justify-content:center;margin-top:12px}
+.choice{display:flex;flex-direction:column;align-items:center;text-decoration:none;background:var(--card);padding:14px;border-radius:12px;flex:1;max-width:240px;color:inherit;border:1px solid rgba(0,0,0,0.03);transition:transform .18s ease,box-shadow .18s}
+.choice:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.choice-emoji{font-size:28px}
+.choice-title{font-weight:700;margin-top:8px}
+.choice-desc{margin-top:6px}
+
+/* Top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:transparent}
+.brand{display:flex;gap:12px;align-items:center}
+.logo-sm{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+.h1{font-weight:700}
+.back{text-decoration:none;color:var(--muted)}
+
+/* Tabs */
+.tabs{display:flex;gap:10px;padding:10px 18px}
+.tab{background:var(--card);padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,0.03)}
+.tab.active{box-shadow:0 8px 20px rgba(12,13,14,0.06);border-color:rgba(191,30,46,0.08)}
+
+/* Layout */
+.container{max-width:var(--max);margin:18px auto;padding:0 18px}
+.row{display:flex;gap:18px}
+.col{flex:1}
+.side{width:360px}
+@media(max-width:1024px){.row{flex-direction:column}.side{width:auto}}
+
+/* Cards & controls */
+.card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-md);border:1px solid rgba(15,20,36,0.03)}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.input-sm{padding:10px;border-radius:12px;border:1px solid #eef3f6;font-size:15px}
+.btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .12s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;border:1px solid #eceff3;color:var(--muted)}
+.btn.big{padding:14px 18px;font-size:16px;border-radius:14px}
+
+/* Products grid */
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:1100px){.products-grid{grid-template-columns:repeat(3,1fr)}}
+.product-card{border-radius:14px;border:1px solid #eef3f6;padding:10px;background:linear-gradient(180deg,#fff,#fcfdff);display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s}
+.product-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.product-media{height:140px;border-radius:12px;object-fit:cover;background:#f3f6f8}
+.product-title{font-weight:800;font-size:16px}
+.product-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+
+/* mobile larger touch targets */
+@media(max-width:600px){
+  .product-media{height:160px}
+  .product-title{font-size:18px}
+  .input-sm{font-size:16px;padding:12px}
+  .btn{padding:14px;border-radius:14px}
+  .logo-lg{width:72px;height:72px;font-size:24px}
+}
+
+/* Order row, status badges, highlight student */
+.order-row{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid #eef2f6;background:linear-gradient(180deg,#fff,#fbfdff);margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.order-row.ready{background:linear-gradient(90deg,#f0fff4,#fff)}
+.order-row .left{display:flex;flex-direction:column;gap:8px;flex:1}
+.order-row .right{display:flex;flex-direction:column;gap:8px;align-items:flex-end;min-width:140px}
+
+.highlight-student{
+  display:inline-block;background:linear-gradient(90deg, rgba(191,30,46,0.08), rgba(255,255,255,0));padding:8px 10px;border-radius:10px;font-weight:800;color:#bf1e2e;margin-left:8px;font-size:16px
+}
+.order-meta{font-size:13px;color:var(--muted)}
+
+/* status badge */
+.status-badge{display:inline-block;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
+.status-pending{background:#6b7280}
+.status-realizado{background:#16a34a}
+.status-called{background:#f59e0b}
+.status-served{background:#0ea5e9}
+
+/* called badge */
+.called-badge{background:#fff9f0;color:#b45309;padding:6px 8px;border-radius:8px;font-weight:700}
+
+/* small */
+.small{font-size:13px}
+
+/* animations */
+.fade-in{animation:fadeIn .28s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* toast */
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#111;color:white;padding:10px 14px;border-radius:10px;z-index:9999;box-shadow:var(--shadow-lg)}
+
+/* called highlight in student ticket */
+.called-highlight{animation: pulse 1s ease 0s 2; border:2px solid #f59e0b; padding:10px; border-radius:10px}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* responsive tweaks */
+@media(max-width:600px){ .products-grid{grid-template-columns:1fr} .choice{max-width:none} .side{width:auto} .order-row .right{min-width:100px} }
