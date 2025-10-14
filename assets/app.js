@@ -152,7 +152,7 @@
             <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
               <input class="qty" type="number" min="1" value="1" style="width:72px;padding:8px;border-radius:10px;border:1px solid #eef3f6" />
               <button class="btn addBtn" data-id="${p.id}">Agregar</button>
-              <button class="btn ghost infoBtn" data-id="${p.id}">Info</button>
+              <button class="btn ghost infoBtn" data-id="${p.id}">Detalles</button>
             </div>
           </div>`;
         prodGrid.appendChild(div);
@@ -361,7 +361,7 @@
               <div style="margin-left:auto">${statusHtml}</div>
             </div>
             ${metaHtml}
-            <div class="small-muted">Items: ${itemsSummary}</div>
+            <div class="small-muted">Artículos: ${itemsSummary}</div>
             ${timesHtml}
           </div>
           <div class="right">
